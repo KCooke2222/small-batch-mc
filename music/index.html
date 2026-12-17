@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbor Band · Small Batch</title><link rel="icon" href="../wiki/items/jam-fiddle.png">
+<link rel="stylesheet" href="mixer.css?v=55f8f156e2"><script src="mixer.js?v=53a7f541a2" defer></script><link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../peel.css">
+<script defer src="../peel.js"></script>
+</head>
+<body class="pub-music"><nav class="pub-bar" aria-label="Main">
+  <div>
+    <a class="pub-name" aria-label="Small Batch home" href="../index.html"><img src="../wiki/items/brewery-beer.png" alt="" width="41" height="41"><span>Small Batch</span></a>
+    <a href="../wiki/index.html">Item wiki</a>
+    <a href="../music/index.html" aria-current="page">Music</a>
+  </div>
+</nav>
+<main class="album">
+<div class="intro"><h1>Harbor Band</h1><div class="presets"><button id="solo">Solo piano</button>
+<button id="all">Full band</button></div></div>
+<section class="stage" aria-label="Band">
+<div id="players"><div class="section" role="group" aria-label="Pocket piano"><button class="chair" data-chair="1" aria-label="Toggle Pocket piano" aria-pressed="true" aria-describedby="roles-1"><img src="../wiki/items/jam-concertina.png" alt="" width="170" height="145"><strong>Pocket piano</strong><span class="meter"><i></i></span></button><div class="stepper"><button class="minus" aria-label="Remove one Pocket piano player">−</button><button class="count" title="Solo this section" aria-label="Solo Pocket piano section">1</button><button class="plus" aria-label="Add one Pocket piano player">+</button></div><span class="role" id="roles-1"></span></div><div class="section" role="group" aria-label="Trumpet"><button class="chair" data-chair="2" aria-label="Toggle Trumpet" aria-pressed="true" aria-describedby="roles-2"><img src="../wiki/items/jam-banjo.png" alt="" width="170" height="145"><strong>Trumpet</strong><span class="meter"><i></i></span></button><div class="stepper"><button class="minus" aria-label="Remove one Trumpet player">−</button><button class="count" title="Solo this section" aria-label="Solo Trumpet section">1</button><button class="plus" aria-label="Add one Trumpet player">+</button></div><span class="role" id="roles-2"></span></div><div class="section" role="group" aria-label="Fiddle"><button class="chair" data-chair="3" aria-label="Toggle Fiddle" aria-pressed="true" aria-describedby="roles-3"><img src="../wiki/items/jam-fiddle.png" alt="" width="170" height="145"><strong>Fiddle</strong><span class="meter"><i></i></span></button><div class="stepper"><button class="minus" aria-label="Remove one Fiddle player">−</button><button class="count" title="Solo this section" aria-label="Solo Fiddle section">1</button><button class="plus" aria-label="Add one Fiddle player">+</button></div><span class="role" id="roles-3"></span></div><div class="section" role="group" aria-label="Frame drum"><button class="chair" data-chair="4" aria-label="Toggle Frame drum" aria-pressed="true" aria-describedby="roles-4"><img src="../wiki/items/jam-drum.png" alt="" width="170" height="145"><strong>Frame drum</strong><span class="meter"><i></i></span></button><div class="stepper"><button class="minus" aria-label="Remove one Frame drum player">−</button><button class="count" title="Solo this section" aria-label="Solo Frame drum section">1</button><button class="plus" aria-label="Add one Frame drum player">+</button></div><span class="role" id="roles-4"></span></div><div class="section" role="group" aria-label="Trombone"><button class="chair" data-chair="5" aria-label="Toggle Trombone" aria-pressed="true" aria-describedby="roles-5"><img src="../wiki/items/jam-trombone.png" alt="" width="170" height="145"><strong>Trombone</strong><span class="meter"><i></i></span></button><div class="stepper"><button class="minus" aria-label="Remove one Trombone player">−</button><button class="count" title="Solo this section" aria-label="Solo Trombone section">1</button><button class="plus" aria-label="Add one Trombone player">+</button></div><span class="role" id="roles-5"></span></div></div>
+<span id="line" aria-live="polite"></span>
+</section>
+<section class="deck" aria-label="Playback">
+<button id="play" aria-label="Play">▶</button><div class="track-info">
+<div class="now"><strong id="title"></strong><time id="clock"></time></div>
+<input id="seek" type="range" min="0" value="0" step=".05" aria-label="Song position">
+<div class="now"><span id="status" role="status"></span><span id="bar"></span></div></div></section>
+<div id="jumps"></div>
+<nav id="songs" aria-label="Songbook"></nav>
+</main></body></html>

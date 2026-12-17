@@ -1,0 +1,44 @@
+/* The item wiki provides the entire layout. Keep its private side in charcoal. */
+html[data-style=pub]{
+  --bg:#0c0d0f;--ink:#fff4db;--soft:#26282a;--accent:#ffc76d;--dim:#c8c2b6;--line:#464547;
+  --bevel:inset 3px 3px #49494b,inset -3px -3px #121215,inset 0 0 0 5px #2c2c30,0 0 0 3px #050507,0 7px 0 1px #0005;
+  --sink:inset 3px 3px #060608,inset -2px -2px #46464a,inset 0 0 0 5px #161619;
+  background:var(--bg)
+}
+html[data-style=pub] body{background:repeating-conic-gradient(#ffffff03 0 25%,transparent 25% 50%) 0 0/64px 64px,#0c0c0e}
+html[data-style=pub] .pub-bar{background:#121214;box-shadow:0 2px #3d3932,0 4px #050506}
+html[data-style=pub] :is(#rail,.feature,.manual section){
+  background:var(--stud) left 8px top 8px/4px 4px no-repeat,var(--stud) right 8px top 8px/4px 4px no-repeat,
+    var(--stud) right 8px bottom 8px/4px 4px no-repeat,var(--stud) left 8px bottom 8px/4px 4px no-repeat,
+    repeating-linear-gradient(0deg,#fff1 0,transparent 1px,transparent 54px,#08080966 55px),#202023
+}
+html[data-style=pub] :is(.slot,.yield,.links a,figure,.mult button){background:#101012}
+html[data-style=pub] .links a:is([aria-current],:hover),html[data-style=pub] .slot:hover{background:#45371f;box-shadow:inset 2px 2px #141312,inset -2px -2px #996d39}
+html[data-style=pub] .print{background:repeating-conic-gradient(#ffffff05 0 25%,transparent 25% 50%) 0 0/32px 32px,radial-gradient(#282a30,#101012)}
+html[data-style=pub] h2{border-color:#08080b;box-shadow:0 1px var(--line)}
+
+
+html[data-style=pub] .mult button{color:var(--accent);background:#111114;border-color:#68686b}
+html[data-style=pub] .mast{border-color:#525258;box-shadow:0 2px #0b0b0d}
+html[data-style=pub] :is(.chapter,h1,h2){text-shadow:2px 2px #09090b}
+html[data-style=pub] .chapter:hover{color:var(--ink)}
+html[data-style=pub] .pager{border-color:var(--line);text-shadow:1px 1px #080809}
+.field-stage{display:block;width:100%;aspect-ratio:1.86;background:#191a1e url("assets/scene-outdoor.png") center/cover no-repeat;border-radius:5px}
+.field-hint{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:42px;font-size:14px;line-height:1.25}
+.field-hint strong{color:var(--accent)}
+.field-hint span{flex:1 1 130px}
+.field-modes{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.field-modes button,.commands button,.commands input{
+  border:1px solid #66666d;background:#101012;color:var(--ink);padding:6px 9px;
+  font:600 14px/1.3 var(--copy);border-radius:2px;min-height:35px
+}
+.field-modes button:hover,.commands button:hover{border-color:var(--accent)}
+.field-modes button[aria-pressed=true]{color:#181516;background:#ffcd78;box-shadow:inset 0 2px #ffe8a6,inset 0 -2px #af6737}
+.commands{margin-top:14px;font:14px/1.4 var(--copy);min-width:0}
+.commands summary{font-weight:600;color:var(--accent);cursor:pointer;width:fit-content;padding:3px 0}
+.commands .command-line{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.commands code{font:13px/1.5 monospace;color:var(--ink);user-select:all;white-space:nowrap}
+.commands input{max-width:65px;padding:4px;color:var(--accent);font-family:monospace}
+.commands button{padding-block:3px;min-height:31px;color:var(--accent)}
+.commands small,.field-caution{display:block;color:var(--dim);font:13px/1.45 var(--copy);margin-top:8px}
+@media(max-width:760px){.commands .command-line{justify-content:center}.commands summary{margin-inline:auto}}

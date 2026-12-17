@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-style="pub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small Batch • Item Wiki</title>
+<link rel="icon" href="items/brewery-keg.png">
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script>
+<script defer src="three.min.js"></script>
+<script defer src="models.js"></script>
+<script defer src="sb3d.js"></script>
+<script defer src="liftviz.js"></script>
+<script defer src="pourviz.js"></script>
+<script defer src="playviz.js"></script>
+<script defer src="tradeviz.js"></script>
+<script defer src="howto.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../peel.css">
+<script defer src="../peel.js"></script>
+</head>
+<body>
+<a class="skip" href="#detail">Skip to entry</a>
+<nav class="pub-bar" aria-label="Main">
+  <div>
+    <a class="pub-name" aria-label="Small Batch home" href="../index.html"><img src="../wiki/items/brewery-beer.png" alt="" width="41" height="41"><span>Small Batch</span></a>
+    <a href="../wiki/index.html" aria-current="page">Item wiki</a>
+    <a href="../music/index.html">Music</a>
+  </div>
+</nav>
+
+<div class="compare"><div class="wrap"><span>Item wiki</span><nav aria-label="Visual style"><a data-style-link="pub" href="?style=pub">Pub</a><a data-style-link="gazette" href="?style=gazette">Gazette</a><a data-style-link="workbench" href="?style=workbench">Workbench</a><a data-style-link="index" href="?style=index">Index</a></nav></div></div>
+<header class="wrap mast">
+  <div class="edition">Minecraft Java<br><b>Edition 26.4</b></div>
+  <a id="brand" href="#brewery:keg" aria-label="Small Batch home">
+  <svg viewBox="0 0 84 62" class="mark" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+   <path d="M8 46h68M1 51q7 5 14 0t14 0 14 0 14 0 14 0 12 0M9 58q7 4 14 0t14 0 14 0 14 0 12 0M32 46l4-24h12l4 24m-19-24h18M35 19v-8h14v8M42 5V1M17 39h9M61 39h6M7 19l23-4M8 8l22 5m24 2 23 4M54 13l22-5"/>
+   <path fill="currentColor" d="M31 10l11-6 11 6zm5 18 12-4 1 6-14 5zm-2 12 16-5 1 5-17 5zM39 14h6v5h-6z"/>
+  </svg><span>Small Batch<span id="suffix"> Pub</span></span></a>
+  <div class="edition right" id="total"></div>
+  <button id="browse" aria-controls="rail" aria-expanded="false">Browse</button>
+</header>
+<div class="layout wrap">
+<aside id="rail" aria-label="Browse items">
+  <div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg><input id="search" autocomplete="off" type="search" aria-label="Search items or ingredients" placeholder="Item or ingredient"><kbd>/</kbd></div>
+  <nav id="chapters" aria-label="Chapters"></nav>
+</aside>
+<main id="detail" tabindex="-1"></main>
+</div>
+<noscript>Enable JavaScript to browse the item wiki.</noscript>
+</body>
+</html>
