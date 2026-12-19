@@ -51,7 +51,16 @@ const recipes = [
       ['~30s','Keep the area clear to rebuild']
     ],
     warning:'Ordinary TNT is permanent. Spills and fires can outlast the rewind.'
-  }))
+  })),
+  {
+    id:'eggs', group:'Silk', name:'Spider Eggs', slots:'.........', command:'spiders',
+    intro:'Regal Jumper, Huntsman and Tarantula spawn eggs. Hatch a spider on any block in the Overworld.',
+    actions:[
+      ['/trigger spiders','Get all three eggs'],
+      ['Right-click','Hatch a spider on the block you aim at'],
+      ['Overworld','Eggs only hatch in the Overworld']
+    ]
+  }
 ];
 
 window.ITEMS = recipes.map(r => {
@@ -60,12 +69,12 @@ window.ITEMS = recipes.map(r => {
   for (const a of grid) if (a) counts.set(a.name, (counts.get(a.name)||0)+1);
   return {...r, category:r.group, grid, shaped:r.group==='Slipstream',
     ingredients:[...counts].map(([name,count])=>({name,count})),
-    count:1, image:r.group==='Afterblast'?'ingredients/tnt.png':r.id+'.png',
+    count:1, image:r.group==='Afterblast'?'ingredients/tnt.png':r.group==='Silk'?'silk/eggs.png':r.id+'.png',
     description:r.intro, steps:(r.actions||Object.values(r.modes).flat()).map(pair=>pair.join(' '))};
 });
 
 function commands(item) {
-  const tnt=item.group==='Afterblast';
+  const tnt=item.group==='Afterblast'||item.group==='Silk';
   const panel=document.createElement(tnt?'div':'details');
   panel.className='commands';
   panel.innerHTML=tnt?'<strong>Get '+item.name+'</strong>':'<summary>Demo commands</summary>';
@@ -123,7 +132,7 @@ const images={};
 function asset(name) {
   if(!images[name]) {
     const img=images[name]=new Image();
-    img.src=(name==='whistle'||name==='hook'?'':'assets/')+name+'.png';
+    img.src=(name==='whistle'||name==='hook'?'':['jumper','huntsman','tarantula'].includes(name)?'silk/':'assets/')+name+'.png';
   }
   return images[name];
 }
@@ -198,6 +207,20 @@ function draw(ctx,item,mode,t) {
       ctx.restore();
     }
     burst(200,56,(t-2)*1.7);
+    return;
+  }
+  if(item.group==='Silk') {
+    for(let i=4;i>=0;i--)island(262,128+i*25,3,52,i?'stone':'grass');
+    shadow(92,170,55);
+    stamp('pilot',92,124,98);
+    const eggs=['jumper','huntsman','tarantula'];
+    if(phase===0)eggs.forEach((n,i)=>stamp(n,62+i*30,58-12*smooth(f*3-i*.4),26));
+    else {
+      const p=smooth((f-.1)*2.2), egg=eggs[(phase-1)%3];
+      if(p<1)stamp(egg,116+146*p,104-70*wave(p)+10*p,26,p*6);
+      burst(262,110,(f-.55)*1.8);
+      if(f>.6)stamp(egg,262,104,34);
+    }
     return;
   }
   if(item.group==='Slipstream') {
@@ -349,7 +372,8 @@ function lesson(item,box) {
     box.append(warning);
   }
   const assets=item.id==='whistle'?['grass','stone','pilot','glide','wolf','front','sit','sled','whistle']:
-    item.group==='Afterblast'?['grass','stone','dirt','tnt']:['pilot','glide','grass','stone','hook','chute'];
+    item.group==='Afterblast'?['grass','stone','dirt','tnt']:
+    item.group==='Silk'?['grass','stone','pilot','jumper','huntsman','tarantula']:['pilot','glide','grass','stone','hook','chute'];
   Promise.allSettled(assets.map(n=>asset(n).decode())).then(()=>{if(live)paint()});
   let visible=true,running=false,prev=0;
   function step(now){
@@ -376,7 +400,7 @@ window.SBGuide.mount=(item,box)=>{
   const release=lesson(item,box);
   const frame=document.querySelector('.print');
   let off;
-  if(window.top===window && item.group!=='Afterblast') {
+  if(window.top===window && item.group!=='Afterblast' && item.group!=='Silk') {
     ready ||= Promise.all([load('../wiki/three.min.js'),load('models.js'),load('viewer.js')]);
     ready.then(()=>{if(frame.isConnected) off=window.fieldViewer(item.id,frame)}).catch(()=>{});
   }
