@@ -38,6 +38,10 @@
 <div class="layout wrap">
 <aside id="rail" aria-label="Browse items">
   <div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></svg><input id="search" autocomplete="off" type="search" aria-label="Search items or ingredients" placeholder="Item or ingredient"><kbd>/</kbd></div>
+  <details class="commands" style="margin:12px 8px" open><summary style="cursor:pointer">Spider eggs</summary>
+    <div class="command-line"><code>/trigger spiders</code><button type="button" onclick="navigator.clipboard.writeText('/trigger spiders').then(()=>this.textContent='Copied')">Copy</button></div>
+    <small>Jumper · Huntsman · Tarantula<br>Right-click a block in the Overworld.</small>
+  </details>
   <nav id="chapters" aria-label="Chapters"></nav>
 </aside>
 <main id="detail" tabindex="-1"></main>
