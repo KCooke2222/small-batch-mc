@@ -60,6 +60,16 @@ const recipes = [
       ['Right-click','Hatch a spider on the block you aim at'],
       ['Overworld','Eggs only hatch in the Overworld']
     ]
+  },
+  {
+    id:'prank', group:'Silk', name:'Prank Egg', slots:'.........', command:'spiders set 4', image:'silk/huntsman.png',
+    intro:'A huntsman that hides on the ceiling and drops on the next player to walk underneath. It never bites whoever placed it.',
+    actions:[
+      ['/trigger spiders set 4','Get a Prank Egg'],
+      ['Right-click','Hatch it in a room · It climbs to the ceiling and waits'],
+      ['Walk under it','Safe for you · Anyone else gets grabbed'],
+      ['/trigger spiders set 3','Show its path while it climbs']
+    ]
   }
 ];
 
@@ -69,7 +79,7 @@ window.ITEMS = recipes.map(r => {
   for (const a of grid) if (a) counts.set(a.name, (counts.get(a.name)||0)+1);
   return {...r, category:r.group, grid, shaped:r.group==='Slipstream',
     ingredients:[...counts].map(([name,count])=>({name,count})),
-    count:1, image:r.group==='Afterblast'?'ingredients/tnt.png':r.group==='Silk'?'silk/eggs.png':r.id+'.png',
+    count:1, image:r.image||(r.group==='Afterblast'?'ingredients/tnt.png':r.group==='Silk'?'silk/eggs.png':r.id+'.png'),
     description:r.intro, steps:(r.actions||Object.values(r.modes).flat()).map(pair=>pair.join(' '))};
 });
 
